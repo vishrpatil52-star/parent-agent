@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidClass AI – Discover the Best Classes for Your Child</title>
+  <meta name="description" content="AI-powered platform helping parents discover the best classes, tutors, camps, and activities for their children across the USA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Animated Background ── -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ── App Shell ── -->
+  <div class="app-shell">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+          <span class="logo-title">KidClass</span>
+          <span class="logo-sub">AI Discovery</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" id="btn-chat" onclick="showPanel('chat')">
+          <span class="nav-icon">💬</span>
+          <span>AI Chat</span>
+        </bu
+            <option>Dolls &amp; Accessories</option>
+            <option>Building Blocks</option>
+            <option>Hobby &amp; STEM</option>
+            <option>Educational &amp; STEM Toys</option>
+            <option>Books &amp; Learning</option>
+            <option>Children's Health &amp; Therapy</option>
+            <option>Science &amp; Nature</option>
+            <option>Outdoor Adventure</option>
+            <option>Indoor Play &amp; Games</option>
+            <option>Sports &amp; Adventure</option>
+            <option>Robotics &amp; STEM</option>
+            <option>Coding &amp; Technology</option>
+            <option>Preschool &amp; Early Education</option>
+            <option>Daycare &amp; Childcare</option>
+            <option>Private Schools</option>
+            <option>Tutoring &amp; Academic Support</option>
+            <option>Language Classes</option>
+          </select>
+          <select class="vendor-filter" id="savedSort" onchange="filterSavedVendors()">
+            <option value="recent">Recently Saved</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+
+        <div class="vendor-grid" id="savedGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Typing Indicator Template ── -->
+  <template id="typing-tpl">
+    <div class="msg-row agent-row" id="typing-indicator">
+      <div class="msg-avatar">🤖</div>
+      <div class="msg-bubble agent-bubble typing-bubble">
+        <div class="dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

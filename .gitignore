@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Environments (Sensitive Credentials)
+.env
+
+# Zips/Backups
+*.zip
+*.rar
+*.tar.gz
+
+# IDEs
+.vscode/
+.idea/
+
+# OS Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

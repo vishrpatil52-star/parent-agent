@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidClass Vendor Portal – Dashboard</title>
+  <meta name="description" content="Vendor management portal for KidClass AI platform. Manage your classes, bookings, and business profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/vendor.css" />
+</head>
+<body>
+
+<!-- ── Animated Background ── -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- ── Toast Notification ── -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Changes saved successfully!</span>
+</div>
+
+<!-- ── App Shell ── -->
+<div class="app-shell" id="appShell">
+
+  <!-- ── Mobile Overlay ── -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ══════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">
+        <span class="logo-title">KidClass</span>
+        <span class="logo-sub">Vendor Portal</span>
+      </div>
+      <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <button class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-item" id="nav-orders" onclick="navigate('orders')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        </span>
+        <span>Orders</span>
+        <span class="nav-badge">12</span>
+      </button>
+
+      <button class="nav-item" id="nav-products" onclick="navigate('products')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        </span>
+        <span>Products</span>
+      </button>
+
+      <button class="nav-item" id="nav-customers" onclick="navigate('customers')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </span>
+        <span>Customers</span>
+      </button>
+
+      <button class="nav-item" id="nav-analytics" onclick="navigate('analytics')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </span>
+        <span>Analytics</span>
+      </button>
+
+      <div class="nav-divider"></div>
+
+      <button class="nav-item" id="nav-profile" onclick="navigate('profile')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span>Profile</span>
+      </button>
+
+      <button class="nav-item" id="nav-settings" onclick="navigate('settings')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="showToast('Logged out successfully.', 'info')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════ -->
+  <div class="main-wrap">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="hamburger" onclick="openSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="topbar-avatar" title="StarStep Dance Academy">SD</div>
+      </div>
+    </header>
+
+    <!-- ════════ PAGES ════════ -->
+    <main class="page-area">
+
+      <!-- ──────── DASHBOARD PAGE ──────── -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Welcome back, <span class="gradient-text">StarStep! 👋</span></h1>
+            <p class="page-sub">Here's what's happening with your classes today.</p>
+          </div>
+          <button class="btn-primary" onclick="navigate('products')">+ Add Class</button>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(108,99,255,0.15);color:#6C63FF;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Total Bookings</div>
+              <div class="stat-value">248</div>
+              <div class="stat-change positive">▲ 12% this month</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(0,212,170,0.15);color:#00D4AA;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Active Students</div>
+              <div class="stat-value">186</div>
+              <div class="stat-change positive">▲ 8% this month</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(255,107,157,0.15);color:#FF6B9D;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Classes This Week</div>
+              <div class="stat-value">34</div>
+              <div class="stat-change neutral">→ Same as last week</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(255,193,7,0.15);color:#FFC107;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Average Rating</div>
+              <div class="stat-value">4.8</div>
+              <div class="stat-change positive">▲ from 4.6</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Bookings Table -->
+        <div class="card mt-24">
+          <div class="card-header">
+            <h2 class="card-title">Recent Bookings</h2>
+            <button class="btn-ghost" onclick="navigate('orders')">View All →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Student</th><th>Class</th><th>Date</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Emma Johnson</td><td>Ballet Beginners</td><td>Jul 14, 2026</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+                <tr><td>Liam Chen</td><td>Hip-Hop Advanced</td><td>Jul 14, 2026</td><td><span class="badge badge-warning">Pending</span></td></tr>
+                <tr><td>Sofia Martinez</td><td>Jazz Intermediate</td><td>Jul 13, 2026</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+                <tr><td>Noah Williams</td><td>Contemporary Dance</td><td>Jul 13, 2026</td><td><span class="badge badge-info">Completed</span></td></tr>
+                <tr><td>Ava Thompson</td><td>Ballet Beginners</td><td>Jul 12, 2026</td><td><span class="badge badge-error">Cancelled</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── ORDERS PAGE ──────── -->
+      <section class="page" id="page-orders">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Orders</h1>
+            <p class="page-sub">Manage all your class bookings and enrollments.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <input class="search-input" type="text" placeholder="🔍 Search orders..." />
+            <select class="filter-select"><option>All Status</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Parent</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>#1001</td><td>Emma Johnson</td><td>Ballet Beginners</td><td>Rachel Johnson</td><td>Jul 14</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn-xs">View</button></td></tr>
+                <tr><td>#1002</td><td>Liam Chen</td><td>Hip-Hop Advanced</td><td>David Chen</td><td>Jul 14</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn-xs">View</button></td></tr>
+                <tr><td>#1003</td><td>Sofia Martinez</td><td>Jazz Intermediate</td><td>Maria Martinez</td><td>Jul 13</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn-xs">View</button></td></tr>
+                <tr><td>#1004</td><td>Noah Williams</td><td>Contemporary</td><td>James Williams</td><td>Jul 13</td><td><span class="badge badge-info">Completed</span></td><td><button class="btn-xs">View</button></td></tr>
+                <tr><td>#1005</td><td>Ava Thompson</td><td>Ballet Beginners</td><td>Laura Thompson</td><td>Jul 12</td><td><span class="badge badge-error">Cancelled</span></td><td><button class="btn-xs">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── PRODUCTS PAGE ──────── -->
+      <section class="page" id="page-products">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Products / Classes</h1>
+            <p class="page-sub">Manage your class listings and programs.</p>
+          </div>
+          <button class="btn-primary">+ Add New Class</button>
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-cat">Dance · Ballet</div>
+            <div class="product-name">Ballet Beginners</div>
+            <div class="product-meta">Ages 4–8 · Mon/Wed 4 PM · $120/mo</div>
+            <div class="product-footer"><span class="badge badge-success">Active</span><button class="btn-xs">Edit</button></div>
+          </div>
+          <div class="product-card">
+            <div class="product-cat">Dance · Hip-Hop</div>
+            <div class="product-name">Hip-Hop Advanced</div>
+            <div class="product-meta">Ages 12–18 · Fri 5 PM · $160/mo</div>
+            <div class="product-footer"><span class="badge badge-success">Active</span><button class="btn-xs">Edit</button></div>
+          </div>
+          <div class="product-card">
+            <div class="product-cat">Dance · Jazz</div>
+            <div class="product-name">Jazz Intermediate</div>
+            <div class="product-meta">Ages 8–14 · Tue/Thu 4 PM · $140/mo</div>
+            <div class="product-footer"><span class="badge badge-warning">Draft</span><button class="btn-xs">Edit</button></div>
+          </div>
+          <div class="product-card">
+            <div class="product-cat">Dance · Contemporary</div>
+            <div class="product-name">Contemporary Dance</div>
+            <div class="product-meta">Ages 14–18 · Sat 10 AM · $180/mo</div>
+            <div class="product-footer"><span class="badge badge-success">Active</span><button class="btn-xs">Edit</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── CUSTOMERS PAGE ──────── -->
+      <section class="page" id="page-customers">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Customers</h1>
+            <p class="page-sub">All enrolled students and their parent contacts.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><input class="search-input" type="text" placeholder="🔍 Search customers..." /></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Age</th><th>Parent</th><th>Email</th><th>Classes</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Emma Johnson</td><td>7</td><td>Rachel Johnson</td><td>rachel@email.com</td><td>Ballet</td><td><span class="badge badge-success">Active</span></td></tr>
+                <tr><td>Liam Chen</td><td>15</td><td>David Chen</td><td>david@email.com</td><td>Hip-Hop</td><td><span class="badge badge-success">Active</span></td></tr>
+                <tr><td>Sofia Martinez</td><td>11</td><td>Maria Martinez</td><td>maria@email.com</td><td>Jazz</td><td><span class="badge badge-warning">Trial</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── ANALYTICS PAGE ──────── -->
+      <section class="page" id="page-analytics">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Analytics</h1>
+            <p class="page-sub">Insights into your business performance.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(108,99,255,0.15);color:#6C63FF;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="stat-info"><div class="stat-label">Conversion Rate</div><div class="stat-value">68%</div><div class="stat-change positive">▲ 5%</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(0,212,170,0.15);color:#00D4AA;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-info"><div class="stat-label">Avg. Class Duration</div><div class="stat-value">52 min</div><div class="stat-change neutral">→ Stable</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(255,107,157,0.15);color:#FF6B9D;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-info"><div class="stat-label">Retention Rate</div><div class="stat-value">82%</div><div class="stat-change positive">▲ 3%</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(255,193,7,0.15);color:#FFC107;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="stat-info"><div class="stat-label">Avg. Review Score</div><div class="stat-value">4.8 ⭐</div><div class="stat-change positive">▲ 0.2</div></div></div>
+        </div>
+        <div class="card mt-24">
+          <div class="card-header"><h2 class="card-title">Monthly Overview</h2></div>
+          <div class="analytics-bars">
+            <div class="bar-group"><div class="bar" style="height:60%"></div><div class="bar-label">Jan</div></div>
+            <div class="bar-group"><div class="bar" style="height:75%"></div><div class="bar-label">Feb</div></div>
+            <div class="bar-group"><div class="bar" style="height:55%"></div><div class="bar-label">Mar</div></div>
+            <div class="bar-group"><div class="bar" style="height:85%"></div><div class="bar-label">Apr</div></div>
+            <div class="bar-group"><div class="bar" style="height:70%"></div><div class="bar-label">May</div></div>
+            <div class="bar-group"><div class="bar" style="height:90%"></div><div class="bar-label">Jun</div></div>
+            <div class="bar-group"><div class="bar active" style="height:100%"></div><div class="bar-label">Jul</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── PROFILE PAGE ──────── -->
+      <section class="page" id="page-profile">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Business Profile</h1>
+            <p class="page-sub">Manage your business information, documents, and tax verification.</p>
+          </div>
+        </div>
+
+        <!-- Profile Hero Card -->
+        <div class="card profile-hero">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profileAvatar">SD</div>
+            <button class="avatar-edit-btn" onclick="document.getElementById('avatarUpload').click()" title="Change photo">📷</button>
+            <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="handleAvatarChange(event)" />
+          </div>
+          <div class="profile-hero-info">
+            <div class="profile-biz-name">StarStep Dance Academy <span class="verified-badge">✅ Verified</span></div>
+            <div class="profile-biz-sub">Dance · Austin, TX · Member since 2024</div>
+            <div class="profile-rating">⭐ 4.8 · 248 bookings · 186 active students</div>
+          </div>
+          <div class="profile-hero-actions">
+            <button class="btn-primary" id="saveBtn" onclick="saveProfile()">
+              <span id="saveBtnText">💾 Save Changes</span>
+            </button>
+            <button class="btn-ghost" onclick="resetProfile()">✕ Cancel</button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+
+          <!-- ── Business Information ── -->
+          <div class="card profile-card">
+            <div class="card-section-title">
+              <span class="section-icon">🏢</span>
+              <span>Business Information</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Name <span class="required">*</span></label>
+              <input type="text" class="form-input" id="bizName" value="StarStep Dance Academy" placeholder="Your business name" />
+              <span class="field-error" id="err-bizName"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Owner / Contact Name <span class="required">*</span></label>
+              <input type="text" class="form-input" id="ownerName" value="Sarah Thompson" placeholder="Owner full name" />
+              <span class="field-error" id="err-ownerName"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Category</label>
+              <select class="form-input" id="bizCategory">
+                <option>Dance</option><option>Swimming</option><option>Coding & STEM</option>
+                <option>Sports</option><option>Tutoring</option><option>Art</option>
+                <option>Music</option><option>Skating</option><option>Acting</option><option>Summer Camp</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ── Contact Information ── -->
+          <div class="card profile-card">
+            <div class="card-section-title">
+              <span class="section-icon">📞</span>
+              <span>Contact Information</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address <span class="required">*</span></label>
+              <input type="email" class="form-input" id="emailAddr" value="info@starstep.com" placeholder="business@email.com" />
+              <span class="field-error" id="err-emailAddr"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number <span class="required">*</span></label>
+              <input type="tel" class="form-input" id="mobileNum" value="(512) 555-0101" placeholder="(555) 000-0000" />
+              <span class="field-error" id="err-mobileNum"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Website URL</label>
+              <input type="url" class="form-input" id="websiteUrl" value="https://www.starstep.com" placeholder="https://yourwebsite.com" />
+              <span class="field-error" id="err-websiteUrl"></span>
+            </div>
+          </div>
+
+          <!-- ── Address ── -->
+          <div class="card profile-card profile-card-full">
+            <div class="card-section-title">
+              <span class="section-icon">📍</span>
+              <span>Business Address</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Street Address <span class="required">*</span></label>
+                <input type="text" class="form-input" id="streetAddr" value="123 Main St" placeholder="Street address" />
+                <span class="field-error" id="err-streetAddr"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">City <span class="required">*</span></label>
+                <input type="text" class="form-input" id="cityField" value="Austin" placeholder="City" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">State</label>
+                <select class="form-input" id="stateField">
+                  <option>TX</option><option>CA</option><option>NY</option><option>FL</option><option>IL</option><option>WA</option><option>CO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ZIP Code</label>
+                <input type="text" class="form-input" id="zipField" value="78701" placeholder="ZIP" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Business Documents ── -->
+          <div class="card profile-card profile-card-full">
+            <div class="card-section-title">
+              <span class="section-icon">📄</span>
+              <span>Business Documents</span>
+            </div>
+
+            <div class="doc-list">
+              <!-- Business License -->
+              <div class="doc-item" id="doc-license">
+                <div class="doc-info">
+                  <div class="doc-icon">📋</div>
+                  <div>
+                    <div class="doc-name">Business License <span class="required">*</span></div>
+                    <div class="doc-meta" id="doc-license-meta">No file uploaded · PDF, JPG, PNG · Max 5MB</div>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <span class="badge badge-warning" id="doc-license-status">Pending</span>
+                  <button class="btn-upload" onclick="triggerUpload('license')">⬆ Upload</button>
+                  <input type="file" id="upload-license" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocUpload(event,'license')" />
+                </div>
+              </div>
+
+              <!-- Government ID -->
+              <div class="doc-item" id="doc-govid">
+                <div class="doc-info">
+                  <div class="doc-icon">🪪</div>
+                  <div>
+                    <div class="doc-name">Government ID <span class="optional">(Optional)</span></div>
+                    <div class="doc-meta" id="doc-govid-meta">No file uploaded · PDF, JPG, PNG · Max 5MB</div>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <span class="badge badge-warning" id="doc-govid-status">Pending</span>
+                  <button class="btn-upload" onclick="triggerUpload('govid')">⬆ Upload</button>
+                  <input type="file" id="upload-govid" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocUpload(event,'govid')" />
+                </div>
+              </div>
+
+              <!-- Business Registration -->
+              <div class="doc-item" id="doc-reg">
+                <div class="doc-info">
+                  <div class="doc-icon">📑</div>
+                  <div>
+                    <div class="doc-name">Business Registration Certificate <span class="optional">(Optional)</span></div>
+                    <div class="doc-meta" id="doc-reg-meta">No file uploaded · PDF, JPG, PNG · Max 5MB</div>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <span class="badge badge-warning" id="doc-reg-status">Pending</span>
+                  <button class="btn-upload" onclick="triggerUpload('reg')">⬆ Upload</button>
+                  <input type="file" id="upload-reg" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocUpload(event,'reg')" />
+                </div>
+              </div>
+
+              <!-- Other Documents -->
+              <div class="doc-item" id="doc-other">
+                <div class="doc-info">
+                  <div class="doc-icon">📎</div>
+                  <div>
+                    <div class="doc-name">Other Supporting Documents <span class="optional">(Optional)</span></div>
+                    <div class="doc-meta" id="doc-other-meta">No file uploaded · PDF, JPG, PNG · Max 5MB</div>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <span class="badge badge-warning" id="doc-other-status">Pending</span>
+                  <button class="btn-upload" onclick="triggerUpload('other')">⬆ Upload</button>
+                  <input type="file" id="upload-other" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocUpload(event,'other')" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── IRS W-9 Tax Verification ── -->
+          <div class="card profile-card profile-card-full">
+            <div class="card-section-title">
+              <span class="section-icon">🏛️</span>
+              <span>IRS W-9 Tax Verification</span>
+            </div>
+
+            <div class="tax-grid">
+              <div class="form-group">
+                <label class="form-label">Tax Status</label>
+                <select class="form-input" id="taxStatus">
+                  <option>Individual / Sole Proprietor</option>
+                  <option>LLC – Single Member</option>
+                  <option>LLC – Multi-Member</option>
+                  <option>Corporation</option>
+                  <option>S-Corporation</option>
+                  <option>Partnership</option>
+                  <option>Non-Profit Organization</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Verification Status</label>
+                <div class="status-display">
+                  <span class="badge badge-warning" id="w9VerStatus">⏳ Pending</span>
+                  <p class="status-hint">Upload your W-9 form to begin verification.</p>
+                </div>
+              </div>
+
+              <div class="form-group tax-upload-group">
+                <label class="form-label">Upload W-9 Form <span class="required">*</span></label>
+                <div class="upload-dropzone" id="w9Dropzone" onclick="document.getElementById('upload-w9').click()" ondragover="handleDragOver(event)" ondrop="handleDrop(event,'w9')">
+                  <div class="dropzone-icon">📤</div>
+                  <div class="dropzone-text">Click to upload or drag & drop</div>
+                  <div class="dropzone-hint">PDF only · Max 10MB</div>
+                  <div class="dropzone-file" id="w9FileName"></div>
+                </div>
+                <input type="file" id="upload-w9" accept=".pdf" style="display:none" onchange="handleDocUpload(event,'w9')" />
+              </div>
+
+              <div class="tax-status-legend">
+                <div class="legend-title">Status Guide</div>
+                <div class="legend-item"><span class="badge badge-warning">Pending</span> <span>Not yet submitted</span></div>
+                <div class="legend-item"><span class="badge badge-info">Under Review</span> <span>Being processed (1–3 days)</span></div>
+                <div class="legend-item"><span class="badge badge-success">Verified</span> <span>Approved & active</span></div>
+                <div class="legend-item"><span class="badge badge-error">Rejected</span> <span>Resubmission required</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /profile-grid -->
+
+        <!-- Save / Cancel Row -->
+        <div class="profile-save-row">
+          <button class="btn-primary btn-lg" onclick="saveProfile()">
+            <span id="saveBtnText2">💾 Save All Changes</span>
+          </button>
+          <button class="btn-ghost btn-lg" onclick="resetProfile()">✕ Cancel</button>
+        </div>
+      </section>
+
+      <!-- ──────── SETTINGS PAGE ──────── -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-sub">Configure your portal preferences and notifications.</p>
+          </div>
+        </div>
+        <div class="card profile-card profile-card-full">
+          <div class="card-section-title"><span class="section-icon">🔔</span><span>Notifications</span></div>
+          <div class="settings-row"><div><div class="settings-label">New Booking Alerts</div><div class="settings-sub">Get notified when a new booking is placed</div></div><label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label></div>
+          <div class="settings-row"><div><div class="settings-label">Review Notifications</div><div class="settings-sub">Alert when a student leaves a review</div></div><label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label></div>
+          <div class="settings-row"><div><div class="settings-label">Weekly Summary Email</div><div class="settings-sub">Receive a weekly business performance report</div></div><label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label></div>
+        </div>
+        <div class="card profile-card profile-card-full mt-24">
+          <div class="card-section-title"><span class="section-icon">🔒</span><span>Security</span></div>
+          <div class="form-group"><label class="form-label">Current Password</label><input type="password" class="form-input" placeholder="••••••••" /></div>
+          <div class="form-group"><label class="form-label">New Password</label><input type="password" class="form-input" placeholder="••••••••" /></div>
+          <div class="form-group"><label class="form-label">Confirm New Password</label><input type="password" class="form-input" placeholder="••••••••" /></div>
+          <button class="btn-primary mt-8" onclick="showToast('Password updated successfully!','success')">Update Password</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="/static/vendor.js"></script>
+</body>
+</html>

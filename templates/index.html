@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidClass AI – Discover the Best Classes for Your Child</title>
+  <meta name="description" content="AI-powered platform helping parents discover the best classes, tutors, camps, and activities for their children across the USA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Animated Background ── -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ── App Shell ── -->
+  <div class="app-shell">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+          <span class="logo-title">KidClass</span>
+          <span class="logo-sub">AI Discovery</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" id="btn-chat" onclick="showPanel('chat')">
+          <span class="nav-icon">💬</span>
+          <span>AI Chat</span>
+        </button>
+        <button class="nav-btn" id="btn-saved" onclick="showPanel('saved')">
+          <span class="nav-icon">❤️</span>
+          <span>Saved Vendors</span>
+        </button>
+      </nav>
+
+      <!-- Chat History Section -->
+      <div class="sidebar-section history-section">
+        <p class="sidebar-label">Chat History</p>
+        <div class="history-search-wrap">
+          <input type="text" id="historySearch" class="history-search" placeholder="🔍 Search chats..." oninput="filterHistory()" />
+        </div>
+        <div class="history-list" id="historyList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Suggested Prompts -->
+      <div class="sidebar-section">
+        <p class="sidebar-label">Quick Starters</p>
+        <div class="quick-prompts">
+          <button class="prompt-chip" onclick="sendQuick('Dance classes')">💃 Dance classes</button>
+          <button class="prompt-chip" onclick="sendQuick('Swimming lessons')">🏊 Swimming lessons</button>
+          <button class="prompt-chip" onclick="sendQuick('Coding classes')">💻 Coding classes</button>
+          <button class="prompt-chip" onclick="sendQuick('Music lessons')">🎵 Music lessons</button>
+          <button class="prompt-chip" onclick="sendQuick('Acting classes')">🎭 Acting classes</button>
+          <button class="prompt-chip" onclick="sendQuick('Art classes')">🎨 Art classes</button>
+          <button class="prompt-chip" onclick="sendQuick('Summer camps')">☀️ Summer camps</button>
+          <button class="prompt-chip" onclick="sendQuick('Chess coaching')">👑 Chess coaching</button>
+          <button class="prompt-chip" onclick="sendQuick('Robotics')">🤖 Robotics</button>
+          <button class="prompt-chip" onclick="sendQuick('Weekend classes')">🗓️ Weekend classes</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <span class="theme-icon">🌙</span> <span class="theme-text">Dark Mode</span>
+        </button>
+        <button class="reset-btn" onclick="resetChat()">
+          <span>🔄</span> New Conversation
+        </button>
+        <p class="footer-note">🇺🇸 Serving Parents Across the USA</p>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="main-content">
+
+      <!-- ═══ CHAT PANEL ═══ -->
+      <section class="panel active" id="panel-chat">
+        <div class="chat-header">
+          <div class="agent-info">
+            <div class="agent-avatar">
+              <span>🤖</span>
+              <div class="status-dot"></div>
+            </div>
+            <div>
+              <h1 class="agent-name">KidClass AI Agent</h1>
+              <p class="agent-status">Online · Ready to Help You Find the Perfect Class</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" title="Clear Chat" onclick="resetChat()">🔄</button>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages-wrap" id="messages">
+          <!-- Welcome Message -->
+          <div class="msg-row agent-row">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-bubble agent-bubble">
+              <div class="msg-text">
+                <p>👋 <strong>Welcome to KidClass AI!</strong> I'm your personal assistant for discovering the best classes, tutors, camps, and activities for your child across the USA.</p>
+                <br/>
+                <p>I'll ask you a few quick questions to understand your child's needs and match them with the perfect programs nearby. Ready to get started? 🚀</p>
+                <br/>
+                <p><em>Tell me about your child — what are they interested in learning?</em></p>
+              </div>
+              <span class="msg-time">Just now</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+          <div class="input-wrap">
+            <textarea
+              id="userInput"
+              class="chat-input"
+              placeholder="Type your message... (e.g. 'My child loves soccer and wants to join a class')"
+              rows="1"
+              onkeydown="handleKey(event)"
+              oninput="autoResize(this)"
+            ></textarea>
+            <button class="record-btn" id="recordBtn" onclick="toggleRecording()" title="Record Voice Message">🎤</button>
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+        </div>
+      </section>
+
+      <!-- ═══ SAVED VENDORS PANEL ═══ -->
+      <section class="panel" id="panel-saved">
+        <div class="vendors-header">
+          <div>
+            <h2 class="vendors-title">❤️ Saved Vendors</h2>
+            <p class="vendors-sub">Your bookmarked class providers and activities</p>
+          </div>
+          <div class="vendor-stats">
+            <div class="stat-pill">⭐ <strong id="saved-count">0</strong> Saved</div>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="vendor-controls">
+          <input type="text" id="savedSearch" class="vendor-search" placeholder="🔍 Search saved vendors..." oninput="filterSavedVendors()" />
+          <select class="vendor-filter" id="savedCategoryFilter" onchange="filterSavedVendors()">
+            <option value="">All Categories</option>
+            <option>Dance</option>
+            <option>Swimming</option>
+            <option>Coding &amp; STEM</option>
+            <option>Sports</option>
+            <option>Tutoring</option>
+            <option>Art</option>
+            <option>Singing</option>
+            <option>Skating</option>
+            <option>Acting</option>
+            <option>Summer Camp</option>
+            <option>Music &amp; Singing</option>
+            <option>Dolls &amp; Accessories</option>
+            <option>Building Blocks</option>
+            <option>Hobby &amp; STEM</option>
+            <option>Educational &amp; STEM Toys</option>
+            <option>Books &amp; Learning</option>
+            <option>Children's Health &amp; Therapy</option>
+            <option>Science &amp; Nature</option>
+            <option>Outdoor Adventure</option>
+            <option>Indoor Play &amp; Games</option>
+            <option>Sports &amp; Adventure</option>
+            <option>Robotics &amp; STEM</option>
+            <option>Coding &amp; Technology</option>
+            <option>Preschool &amp; Early Education</option>
+            <option>Daycare &amp; Childcare</option>
+            <option>Private Schools</option>
+            <option>Tutoring &amp; Academic Support</option>
+            <option>Language Classes</option>
+          </select>
+          <select class="vendor-filter" id="savedSort" onchange="filterSavedVendors()">
+            <option value="recent">Recently Saved</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+
+        <div class="vendor-grid" id="savedGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Typing Indicator Template ── -->
+  <template id="typing-tpl">
+    <div class="msg-row agent-row" id="typing-indicator">
+      <div class="msg-avatar">🤖</div>
+      <div class="msg-bubble agent-bubble typing-bubble">
+        <div class="dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
